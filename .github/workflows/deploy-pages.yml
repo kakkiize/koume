@@ -2,7 +2,7 @@ name: GitHub Pages へデプロイ
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/google-drive-folder-access-yskcnu]
   workflow_dispatch:
 
 permissions:
