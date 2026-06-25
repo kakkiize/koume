@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>梅乃園幼稚園 保護者ガイド</title>
+<style>
+  :root{--beige:#f4ede0;--beige-deep:#ece0cc;--blue:#a9d3e0;--blue-soft:#d6ecf2;--orange:#f6c89a;--orange-soft:#fbe3cd;--green:#bcd9b0;--pink:#f3c6cb;--lav:#ddd0ec;--yellow:#f6e7a6;--ink:#5b4f42;--ink-soft:#8a7d6d;--white:#fffdf9;--shadow:0 4px 14px rgba(120,100,70,.12);--radius:20px;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Segoe UI",system-ui,sans-serif;background:var(--beige);color:var(--ink);line-height:1.75;font-size:16px;}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 48px;}
+  .catradio{position:absolute;width:0;height:0;opacity:0;pointer-events:none;}
+  header{background:linear-gradient(160deg,var(--blue-soft),var(--beige) 80%);text-align:center;padding:28px 16px 22px;border-radius:0 0 32px 32px;box-shadow:var(--shadow);}
+  .logo{width:62px;height:62px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 8px;box-shadow:var(--shadow);}
+  header h1{font-size:1.25rem;}
+  header .creed{margin-top:8px;font-size:.92rem;color:var(--ink-soft);background:rgba(255,255,255,.55);display:inline-block;padding:6px 16px;border-radius:999px;}
+  .search-box{position:relative;margin:22px 0 8px;display:none;}
+  .search-box.on{display:block;}
+  .search-box input{width:100%;padding:15px 46px 15px 18px;border:none;border-radius:999px;background:var(--white);font-size:1rem;color:var(--ink);box-shadow:var(--shadow);outline:none;font-family:inherit;}
+  .search-box .ico{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--ink-soft);}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  .card{display:block;cursor:pointer;border-radius:var(--radius);padding:16px 14px;box-shadow:var(--shadow);color:var(--ink);}
+  .card .emoji{font-size:1.8rem;display:block;margin-bottom:6px;}
+  .card .t{font-weight:700;font-size:.98rem;display:block;}
+  .card .d{font-size:.76rem;color:var(--ink-soft);display:block;margin-top:3px;}
+  .card.c-gyoji{background:var(--pink);}
+  .chip-gyoji{background:var(--pink);}
+  .card.c-touen{background:var(--orange-soft);}
+  .chip-touen{background:var(--orange-soft);}
+  .card.c-jimu{background:var(--blue-soft);}
+  .chip-jimu{background:var(--blue-soft);}
+  .card.c-kenko{background:var(--lav);}
+  .chip-kenko{background:var(--lav);}
+  .card.c-sukoyaka{background:var(--green);}
+  .chip-sukoyaka{background:var(--green);}
+  .filter-note{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 10px;}
+  .clear-btn{border:none;background:var(--beige-deep);color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:6px 14px;border-radius:999px;cursor:pointer;}
+  .faq-list{display:flex;flex-direction:column;gap:10px;}
+  .faq{background:var(--white);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;}
+  .faq summary{list-style:none;cursor:pointer;padding:15px 44px 15px 16px;position:relative;font-weight:600;font-size:.97rem;display:flex;gap:9px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary .q{flex:none;font-weight:800;color:var(--blue);}
+  .faq summary .arrow{position:absolute;right:16px;top:16px;transition:transform .2s;color:var(--ink-soft);}
+  .faq[open] summary .arrow{transform:rotate(180deg);}
+  .faq .body{padding:0 16px 16px 41px;font-size:.92rem;}
+  .faq .body p{margin:0;}
+  .faq .who{background:var(--beige);border-radius:12px;padding:8px 12px;margin:4px 0 10px;font-size:.82rem;color:var(--ink-soft);}
+  .faq .who b{color:var(--ink);}
+  .faq .cushion{margin-top:10px;font-size:.85rem;color:var(--ink-soft);border-left:3px solid var(--orange);padding-left:10px;}
+  .cat-chip{display:inline-block;font-size:.7rem;padding:2px 9px;border-radius:999px;margin-left:6px;color:var(--ink);font-weight:600;}
+  .faq{display:none;}
+  #cat-all:checked ~ .wrap .faq{display:block;}
+  #cat-gyoji:checked ~ .wrap .faq-gyoji{display:block;}
+  #cat-touen:checked ~ .wrap .faq-touen{display:block;}
+  #cat-jimu:checked ~ .wrap .faq-jimu{display:block;}
+  #cat-kenko:checked ~ .wrap .faq-kenko{display:block;}
+  #cat-sukoyaka:checked ~ .wrap .faq-sukoyaka{display:block;}
+  #cat-gyoji:checked ~ .wrap .card.c-gyoji,
+  #cat-touen:checked ~ .wrap .card.c-touen,
+  #cat-jimu:checked ~ .wrap .card.c-jimu,
+  #cat-kenko:checked ~ .wrap .card.c-kenko,
+  #cat-sukoyaka:checked ~ .wrap .card.c-sukoyaka{outline:3px solid rgba(255,255,255,.9);filter:saturate(1.15);transform:translateY(-2px);}
+  .faq.s-hide{display:none !important;}
+  .empty{text-align:center;color:var(--ink-soft);padding:36px 16px;display:none;}
+  .empty .big{font-size:2rem;display:block;margin-bottom:6px;}
+  footer{margin-top:34px;text-align:center;background:var(--blue-soft);border-radius:24px;padding:22px 18px;box-shadow:var(--shadow);}
+  footer .small{font-size:.72rem;margin-top:14px;color:#b5a994;}
+  mark{background:var(--orange-soft);border-radius:4px;padding:0 2px;}
+</style></head>
+<body>
+  <input type="radio" name="cat" id="cat-all" class="catradio" checked>
+  <input type="radio" name="cat" id="cat-gyoji" class="catradio">
+  <input type="radio" name="cat" id="cat-touen" class="catradio">
+  <input type="radio" name="cat" id="cat-jimu" class="catradio">
+  <input type="radio" name="cat" id="cat-kenko" class="catradio">
+  <input type="radio" name="cat" id="cat-sukoyaka" class="catradio">
+  <header><div class="logo">🌸</div><h1>梅乃園幼稚園 保護者ガイド</h1><div class="creed">お子様のありのままを、一緒に楽しみましょう。</div></header>
+  <div class="wrap">
+    <div class="search-box" id="searchBox"><input type="search" id="search" placeholder="何をお探しですか？キーワードを入力..." autocomplete="off"><span class="ico">🔍</span></div>
+    <div class="cards">
+      <label class="card c-gyoji" for="cat-gyoji"><span class="emoji">🎏</span><span class="t">行事</span><span class="d">年間行事・参観・遠足・発表会</span></label>
+      <label class="card c-touen" for="cat-touen"><span class="emoji">🚌</span><span class="t">登園</span><span class="d">登降園時間・連絡・バス・持ち物・服装</span></label>
+      <label class="card c-jimu" for="cat-jimu"><span class="emoji">📋</span><span class="t">事務手続き</span><span class="d">連絡・費用・申込・各種手続き</span></label>
+      <label class="card c-kenko" for="cat-kenko"><span class="emoji">🩺</span><span class="t">健康</span><span class="d">病気の目安・薬・けが・アレルギー</span></label>
+      <label class="card c-sukoyaka" for="cat-sukoyaka"><span class="emoji">🌱</span><span class="t">健やか成長ガイド</span><span class="d">教育の考え方・課外・成長の目安</span></label>
+    </div>
+    <div class="filter-note"><h2>よくある質問</h2><label class="clear-btn" for="cat-all" id="clearBtn">× すべて表示</label></div>
+    <div class="faq-list" id="faqList">
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="年間でどんな行事がありますか？（月ごと） おもな行事です（R8年度）。正確な日付や持ち物・場所はカレンダー（保護者専用掲示板のスケジュール）でご確認ください。 4月：入園式・1学期始業式・進級・慣らし保育 5月：遠足・小梅のバス通園開始 6月：保育参観・千葉県民の日（お休み） 7月：夏の保育・夜の幼稚園（年長）・1号は夏季休業へ 8月：お盆休み・夏季休業中の預かり 9月：2学期始業式・遠足 10月：運動会・絵画展 11月：戸外活動や制作が中心（行事はカレンダーで確認） 12月：クリスマス発表会・冬季休業・正月休み 1月：3学期スタート 2月：日々の保育（行事はカレンダーで確認） 3月：お別れ会・卒園式・年度末    毎日の子育て、おつかれさまです。予定を見通せると心に少し余裕が生まれます。いつでも見返してください。">
+        <summary><span class="q">Q.</span><span class="qt">年間でどんな行事がありますか？（月ごと）<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>おもな行事です（R8年度）。正確な日付や持ち物・場所はカレンダー（保護者専用掲示板のスケジュール）でご確認ください。<br>4月：入園式・1学期始業式・進級・慣らし保育<br>5月：遠足・小梅のバス通園開始<br>6月：保育参観・千葉県民の日（お休み）<br>7月：夏の保育・夜の幼稚園（年長）・1号は夏季休業へ<br>8月：お盆休み・夏季休業中の預かり<br>9月：2学期始業式・遠足<br>10月：運動会・絵画展<br>11月：戸外活動や制作が中心（行事はカレンダーで確認）<br>12月：クリスマス発表会・冬季休業・正月休み<br>1月：3学期スタート<br>2月：日々の保育（行事はカレンダーで確認）<br>3月：お別れ会・卒園式・年度末</p>
+          <div class="cushion">💛 毎日の子育て、おつかれさまです。予定を見通せると心に少し余裕が生まれます。いつでも見返してください。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="運動会はいつですか？ 10月です（R8年度は10月5日）。日程・場所・プログラム・持ち物の詳細は、カレンダーの各行事の詳細に載っています。当日は預かり保育はありません。    日々の応援、ありがとうございます。お子様の頑張る姿を、園も一緒に楽しみにしています。">
+        <summary><span class="q">Q.</span><span class="qt">運動会はいつですか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>10月です（R8年度は10月5日）。日程・場所・プログラム・持ち物の詳細は、カレンダーの各行事の詳細に載っています。当日は預かり保育はありません。</p>
+          <div class="cushion">💛 日々の応援、ありがとうございます。お子様の頑張る姿を、園も一緒に楽しみにしています。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="発表会（クリスマス会）はいつですか？ 12月です（R8年度は12月16日・17日）。2日間に分かれて行います。詳細はカレンダーの各行事の詳細をご確認ください。当日は預かり保育はありません。    お忙しい中、見に来てくださりありがとうございます。当日を園も心待ちにしています。">
+        <summary><span class="q">Q.</span><span class="qt">発表会（クリスマス会）はいつですか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>12月です（R8年度は12月16日・17日）。2日間に分かれて行います。詳細はカレンダーの各行事の詳細をご確認ください。当日は預かり保育はありません。</p>
+          <div class="cushion">💛 お忙しい中、見に来てくださりありがとうございます。当日を園も心待ちにしています。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="遠足はいつですか？お弁当は必要ですか？ 春と秋にあります（R8年度は5月8日・9月4日）。白小梅3号のみ別日程のことがあります。遠足やお弁当の日は、お弁当・水筒を持参します。持ち物の詳細はカレンダーの各行事の詳細に載っています。 保護者 遠足の日 お弁当を持参（要否はカレンダーの詳細で確認） お弁当づくり、おつかれさまです。手の込んだものでなくても、お子様には十分なごちそうです。">
+        <summary><span class="q">Q.</span><span class="qt">遠足はいつですか？お弁当は必要ですか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 遠足の日 ／ ✅ お弁当を持参（要否はカレンダーの詳細で確認）</div>
+          <p>春と秋にあります（R8年度は5月8日・9月4日）。白小梅3号のみ別日程のことがあります。遠足やお弁当の日は、お弁当・水筒を持参します。持ち物の詳細はカレンダーの各行事の詳細に載っています。</p>
+          <div class="cushion">💛 お弁当づくり、おつかれさまです。手の込んだものでなくても、お子様には十分なごちそうです。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="保育参観はありますか？ 学期の中で行います。日程はカレンダーの各行事の詳細でご確認ください。参観時の駐車場は約2週間前に抽選があります。カレンダーの行事詳細から申し込んでください（当日の駐車場所は園が指定することがあります）。    お忙しい中、足を運んでくださりありがとうございます。家とは違うお子様の姿を、一緒に見守れたら嬉しいです。">
+        <summary><span class="q">Q.</span><span class="qt">保育参観はありますか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>学期の中で行います。日程はカレンダーの各行事の詳細でご確認ください。参観時の駐車場は約2週間前に抽選があります。カレンダーの行事詳細から申し込んでください（当日の駐車場所は園が指定することがあります）。</p>
+          <div class="cushion">💛 お忙しい中、足を運んでくださりありがとうございます。家とは違うお子様の姿を、一緒に見守れたら嬉しいです。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="行事や参観のとき、駐車場はどうすればいいですか？ 行事や保育参観のときは、約2週間前に駐車場の抽選があります。カレンダーの各行事の詳細ページから申し込んでください。当選した方が指定の駐車場を利用できます。ふだんの送迎の駐車場ルールとは別の扱いです。 保護者 各行事の約2週間前 カレンダーの行事詳細から駐車場抽選に申し込み ご準備ありがとうございます。台数に限りがあるため抽選としています。都合が合わないときはパステルでご相談ください。">
+        <summary><span class="q">Q.</span><span class="qt">行事や参観のとき、駐車場はどうすればいいですか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 各行事の約2週間前 ／ ✅ カレンダーの行事詳細から駐車場抽選に申し込み</div>
+          <p>行事や保育参観のときは、約2週間前に駐車場の抽選があります。カレンダーの各行事の詳細ページから申し込んでください。当選した方が指定の駐車場を利用できます。ふだんの送迎の駐車場ルールとは別の扱いです。</p>
+          <div class="cushion">💛 ご準備ありがとうございます。台数に限りがあるため抽選としています。都合が合わないときはパステルでご相談ください。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="「夜の幼稚園」とは何ですか？ 年長児だけが参加する特別な行事です。時期・持ち物・流れはカレンダーの各行事の詳細に載っています。年長さんにとって思い出に残る時間です。    年長さんの大切な思い出になる時間です。園も一緒に見守ります。">
+        <summary><span class="q">Q.</span><span class="qt">「夜の幼稚園」とは何ですか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>年長児だけが参加する特別な行事です。時期・持ち物・流れはカレンダーの各行事の詳細に載っています。年長さんにとって思い出に残る時間です。</p>
+          <div class="cushion">💛 年長さんの大切な思い出になる時間です。園も一緒に見守ります。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="入園式・卒園式はいつですか？ 入園式は4月（R8年度は4月10日）、卒園式は3月（R8年度は3月19日）です。卒園式は卒園児のみ、入園式は対象児と年長以外はお休みです。    節目の日を、ご家族と園とで一緒にお祝いできることを嬉しく思います。">
+        <summary><span class="q">Q.</span><span class="qt">入園式・卒園式はいつですか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>入園式は4月（R8年度は4月10日）、卒園式は3月（R8年度は3月19日）です。卒園式は卒園児のみ、入園式は対象児と年長以外はお休みです。</p>
+          <div class="cushion">💛 節目の日を、ご家族と園とで一緒にお祝いできることを嬉しく思います。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="預かり保育がない日はいつですか？ 次の日は預かりがありません（R8年度）。始業式（4/8・9/2）、入園式（4/10）、GW（5/4〜6）、遠足（5/8・9/4）、感謝の日振替（6/8）、千葉県民の日（6/15）、お盆（8/10〜14）、運動会（10/5）、絵画展（10/23）、クリスマス発表会（12/16・17）、正月（12/29〜1/3）、お別れ会（3/17）、卒園式（3/19）、年度末（3/31）、国の祝日。 保護者 これらの日 家庭での対応を準備 お仕事の調整、いつもありがとうございます。早めに控えておくと安心です。難しいときはパステルでご相談ください。">
+        <summary><span class="q">Q.</span><span class="qt">預かり保育がない日はいつですか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 これらの日 ／ ✅ 家庭での対応を準備</div>
+          <p>次の日は預かりがありません（R8年度）。始業式（4/8・9/2）、入園式（4/10）、GW（5/4〜6）、遠足（5/8・9/4）、感謝の日振替（6/8）、千葉県民の日（6/15）、お盆（8/10〜14）、運動会（10/5）、絵画展（10/23）、クリスマス発表会（12/16・17）、正月（12/29〜1/3）、お別れ会（3/17）、卒園式（3/19）、年度末（3/31）、国の祝日。</p>
+          <div class="cushion">💛 お仕事の調整、いつもありがとうございます。早めに控えておくと安心です。難しいときはパステルでご相談ください。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="お休み（休園）になるのはどんな日ですか？ 国民の祝日、お盆（8月13〜15日の週）、年末年始（12/29〜1/3）、創立記念日（4/10）です。1号はさらに長期休業があります（夏季7/21〜9/1、冬季12/21〜1/9、春季3/21〜4/7）。最新の日付はカレンダーでご確認ください。    日々の育児、おつかれさまです。お休みの日はどうぞゆっくりお過ごしください。">
+        <summary><span class="q">Q.</span><span class="qt">お休み（休園）になるのはどんな日ですか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>国民の祝日、お盆（8月13〜15日の週）、年末年始（12/29〜1/3）、創立記念日（4/10）です。1号はさらに長期休業があります（夏季7/21〜9/1、冬季12/21〜1/9、春季3/21〜4/7）。最新の日付はカレンダーでご確認ください。</p>
+          <div class="cushion">💛 日々の育児、おつかれさまです。お休みの日はどうぞゆっくりお過ごしください。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="行事費はどのくらいかかりますか？ 行事費はその都度の徴収で、年間およそ30,000円程度が目安です。行事のある月は引き落とし額が変わります。（金額はR8年度現在）    いつもご協力ありがとうございます。内訳でご不明な点は、遠慮なくパステルでお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">行事費はどのくらいかかりますか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>行事費はその都度の徴収で、年間およそ30,000円程度が目安です。行事のある月は引き落とし額が変わります。（金額はR8年度現在）</p>
+          <div class="cushion">💛 いつもご協力ありがとうございます。内訳でご不明な点は、遠慮なくパステルでお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-gyoji" data-cat="gyoji" data-text="保護者の係（行事の手伝い）は何をしますか？ バザー・運動会・クリスマス・お別れ会（年長）・アルバム（年長）の係があります。行事前にできる範囲でお手伝いいただく内容で、保護者同士の親睦にもなります。    お忙しい中のご協力に感謝します。できることで構いません。園も一緒に進めます。">
+        <summary><span class="q">Q.</span><span class="qt">保護者の係（行事の手伝い）は何をしますか？<span class="cat-chip chip-gyoji">行事</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>バザー・運動会・クリスマス・お別れ会（年長）・アルバム（年長）の係があります。行事前にできる範囲でお手伝いいただく内容で、保護者同士の親睦にもなります。</p>
+          <div class="cushion">💛 お忙しい中のご協力に感謝します。できることで構いません。園も一緒に進めます。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="年少・年中・年長（1号）の登園・降園は何時ですか？ 登園：8:30〜9:00 ／ お迎え：14:00〜14:30 保護者 毎日 登園8:30〜9:00・お迎え14:00〜14:30 毎日の送り出し、ご協力ありがとうございます。決まった時間に登園しリズムを守ることは、お子様が園を「安心できる基地」と感じるための大切なステップです。教育活動は10時から始まりますが、9時までにお預かりすることで、お子様が落ち着いて新しい一日を始められるよう準備を進めています。そのため、お約束のお時間より早い登園はご遠慮いただいております。お子様が安定した心で過ごせるよう、ご家庭でのリズム作りを一緒に大切にしていきましょう。">
+        <summary><span class="q">Q.</span><span class="qt">年少・年中・年長（1号）の登園・降園は何時ですか？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 毎日 ／ ✅ 登園8:30〜9:00・お迎え14:00〜14:30</div>
+          <p>登園：8:30〜9:00 ／ お迎え：14:00〜14:30</p>
+          <div class="cushion">💛 毎日の送り出し、ご協力ありがとうございます。決まった時間に登園しリズムを守ることは、お子様が園を「安心できる基地」と感じるための大切なステップです。教育活動は10時から始まりますが、9時までにお預かりすることで、お子様が落ち着いて新しい一日を始められるよう準備を進めています。そのため、お約束のお時間より早い登園はご遠慮いただいております。お子様が安定した心で過ごせるよう、ご家庭でのリズム作りを一緒に大切にしていきましょう。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="小梅（赤小梅・週5/週2）の登園・降園時間は？ 登園：9:00〜9:30 ／ お迎え：13:45 保護者 毎日 登園9:00〜9:30・お迎え13:45 新しい環境でのスタート、見守るご家族も毎日気を張る時期かと思います。心から敬意を表します。まずは同じ時間に登園・降園することで、お子様の心に「ここに来れば大丈夫」という安心の土台を築いていきましょう。なお小梅のバス利用は、お子様が園生活に十分慣れた5月からを予定しています。4月はまず歩いての登園で、園との絆をゆっくり育む期間です。新しい生活のペース、焦らず一つひとつ一緒に積み重ねていきましょう。">
+        <summary><span class="q">Q.</span><span class="qt">小梅（赤小梅・週5/週2）の登園・降園時間は？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 毎日 ／ ✅ 登園9:00〜9:30・お迎え13:45</div>
+          <p>登園：9:00〜9:30 ／ お迎え：13:45</p>
+          <div class="cushion">💛 新しい環境でのスタート、見守るご家族も毎日気を張る時期かと思います。心から敬意を表します。まずは同じ時間に登園・降園することで、お子様の心に「ここに来れば大丈夫」という安心の土台を築いていきましょう。なお小梅のバス利用は、お子様が園生活に十分慣れた5月からを予定しています。4月はまず歩いての登園で、園との絆をゆっくり育む期間です。新しい生活のペース、焦らず一つひとつ一緒に積み重ねていきましょう。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="2号・3号の登園・降園時間を教えてください。 短時間：登園9:00／お迎え14:00（3号13:45）〜17:00　　標準時間：登園7:30〜9:00／お迎え14:00（3号13:45）〜18:30 保護者 毎日 認定区分の時間内に登降園 お仕事と子育ての両立、毎日本当にお疲れさまです。認定区分ごとの時間の中で過ごすことは、お子様が「次はこうなる」と見通しを持ち、安心して一日を過ごすための大切な枠組みです。慌ただしい毎日でも、規則正しい登降園の繰り返しが、お子様の心の安定をそっと支えています。働くご家庭のがんばりを、園は同じ目線で応援しています。一緒に、お子様の安心できる毎日をつくっていきましょう。">
+        <summary><span class="q">Q.</span><span class="qt">2号・3号の登園・降園時間を教えてください。<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 毎日 ／ ✅ 認定区分の時間内に登降園</div>
+          <p>短時間：登園9:00／お迎え14:00（3号13:45）〜17:00　　標準時間：登園7:30〜9:00／お迎え14:00（3号13:45）〜18:30</p>
+          <div class="cushion">💛 お仕事と子育ての両立、毎日本当にお疲れさまです。認定区分ごとの時間の中で過ごすことは、お子様が「次はこうなる」と見通しを持ち、安心して一日を過ごすための大切な枠組みです。慌ただしい毎日でも、規則正しい登降園の繰り返しが、お子様の心の安定をそっと支えています。働くご家庭のがんばりを、園は同じ目線で応援しています。一緒に、お子様の安心できる毎日をつくっていきましょう。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="欠席・遅刻はどう連絡しますか？ 欠席・遅刻はパステルの『出欠連絡』から理由を添えて送ってください。園の確認は朝8時と13時です（1便バスは7:40）。急ぐときは電話でお願いします。2号・3号は長期休み中の欠席予定を登録指定日までに入力してください。 保護者 登園前（急用は随時） パステルの『出欠連絡』から理由も連絡 体調の見極め、いつもありがとうございます。早めの休養はお子様の回復のため。園はいつでも味方です。">
+        <summary><span class="q">Q.</span><span class="qt">欠席・遅刻はどう連絡しますか？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 登園前（急用は随時） ／ ✅ パステルの『出欠連絡』から理由も連絡</div>
+          <p>欠席・遅刻はパステルの『出欠連絡』から理由を添えて送ってください。園の確認は朝8時と13時です（1便バスは7:40）。急ぐときは電話でお願いします。2号・3号は長期休み中の欠席予定を登録指定日までに入力してください。</p>
+          <div class="cushion">💛 体調の見極め、いつもありがとうございます。早めの休養はお子様の回復のため。園はいつでも味方です。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="14時のお迎えに遅れそうなときは？ 遅れる場合は13時までにパステル、13時以降は電話でご連絡ください。あらかじめ分かっている早退は朝8時までにお知らせください。 保護者 13時まで（早退は朝8時まで） パステルか電話で連絡 お忙しい毎日、おつかれさまです。急な遅れは誰にでもあります。ご一報いただければ、お子様が安心して待てるよう園でお預かりします。">
+        <summary><span class="q">Q.</span><span class="qt">14時のお迎えに遅れそうなときは？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 13時まで（早退は朝8時まで） ／ ✅ パステルか電話で連絡</div>
+          <p>遅れる場合は13時までにパステル、13時以降は電話でご連絡ください。あらかじめ分かっている早退は朝8時までにお知らせください。</p>
+          <div class="cushion">💛 お忙しい毎日、おつかれさまです。急な遅れは誰にでもあります。ご一報いただければ、お子様が安心して待てるよう園でお預かりします。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="お迎えを祖父母など別の人に頼みたい。 園からお渡しした吊り下げ名札を着けていればお引き渡しできます。名札のない方が迎えに来る場合は、その方のフルネームを13時までにパステルでご連絡ください。確認できないとお引き渡しを見合わせます。 保護者 当日13時まで 名札着用、なければフルネームを連絡 ご協力ありがとうございます。確認は、大切なお子様を安全にお返しするためのものです。">
+        <summary><span class="q">Q.</span><span class="qt">お迎えを祖父母など別の人に頼みたい。<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 当日13時まで ／ ✅ 名札着用、なければフルネームを連絡</div>
+          <p>園からお渡しした吊り下げ名札を着けていればお引き渡しできます。名札のない方が迎えに来る場合は、その方のフルネームを13時までにパステルでご連絡ください。確認できないとお引き渡しを見合わせます。</p>
+          <div class="cushion">💛 ご協力ありがとうございます。確認は、大切なお子様を安全にお返しするためのものです。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="吊り下げ名札はいつ使いますか？ バス停や玄関では必ず首にかけてください。打刻用のQRコードは名札の裏に入れます。園内行事のときも着用をお願いします。 保護者 登降園・園内行事 首にかける（打刻QRは裏に） 毎日のご準備に感謝します。名札はお子様の安全を守るためのもの。忘れても気づいたときで大丈夫です。">
+        <summary><span class="q">Q.</span><span class="qt">吊り下げ名札はいつ使いますか？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 登降園・園内行事 ／ ✅ 首にかける（打刻QRは裏に）</div>
+          <p>バス停や玄関では必ず首にかけてください。打刻用のQRコードは名札の裏に入れます。園内行事のときも着用をお願いします。</p>
+          <div class="cushion">💛 毎日のご準備に感謝します。名札はお子様の安全を守るためのもの。忘れても気づいたときで大丈夫です。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="降園時間より早く着いたときは？ 早く着いたら携帯のAkerunアプリで解錠ボタンを押し、先生がドアを開けるまで外でお待ちください。お子様の名前が園側に表示されます。入るときは必ずAkerunで解錠してください。 保護者 お迎え時 Akerunで解錠し、外で待つ お迎えありがとうございます。少しの待ち時間も、みんなの安全を守るためのご協力です。">
+        <summary><span class="q">Q.</span><span class="qt">降園時間より早く着いたときは？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 お迎え時 ／ ✅ Akerunで解錠し、外で待つ</div>
+          <p>早く着いたら携帯のAkerunアプリで解錠ボタンを押し、先生がドアを開けるまで外でお待ちください。お子様の名前が園側に表示されます。入るときは必ずAkerunで解錠してください。</p>
+          <div class="cushion">💛 お迎えありがとうございます。少しの待ち時間も、みんなの安全を守るためのご協力です。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="バス通園で気をつけることは？ 予定時刻の5分前には名札を着けてバス停でお待ちください。一列に並び、親子で手をつないで待ちます。家を出る前にトイレを済ませてください。交通の都合で1便・2便の入れ替えはできません。 保護者 バス利用時 5分前に名札を着けて待つ 毎日の送り、ありがとうございます。並び方などは、お子様と地域の方の安全を守るためのお願いです。">
+        <summary><span class="q">Q.</span><span class="qt">バス通園で気をつけることは？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 バス利用時 ／ ✅ 5分前に名札を着けて待つ</div>
+          <p>予定時刻の5分前には名札を着けてバス停でお待ちください。一列に並び、親子で手をつないで待ちます。家を出る前にトイレを済ませてください。交通の都合で1便・2便の入れ替えはできません。</p>
+          <div class="cushion">💛 毎日の送り、ありがとうございます。並び方などは、お子様と地域の方の安全を守るためのお願いです。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="バスの時間がよくズレるのですが。 入園当初は乗り降りに時間がかかり、15〜20分ほどズレることがあります。慣れると落ち着きます。大きく変わるときはパステルのメールで時刻改定をお知らせします（雨の日や月末は園前が渋滞しやすいです）。    時間が読めないと気をもむものです。慣れるまでの間のことです。気がかりなときはパステルでお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">バスの時間がよくズレるのですが。<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>入園当初は乗り降りに時間がかかり、15〜20分ほどズレることがあります。慣れると落ち着きます。大きく変わるときはパステルのメールで時刻改定をお知らせします（雨の日や月末は園前が渋滞しやすいです）。</p>
+          <div class="cushion">💛 時間が読めないと気をもむものです。慣れるまでの間のことです。気がかりなときはパステルでお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="バス停に間に合わず保護者がいなかったら？ 安全のため、お子様は園へ連れて帰ります。その際は園までお迎えをお願いします。間に合わないことがありそうなら、同じバス停の方に預けてよいかを事前にフォームでお知らせください。    毎日の送り迎え、おつかれさまです。万一に備えておくと、いざという時も安心です。">
+        <summary><span class="q">Q.</span><span class="qt">バス停に間に合わず保護者がいなかったら？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>安全のため、お子様は園へ連れて帰ります。その際は園までお迎えをお願いします。間に合わないことがありそうなら、同じバス停の方に預けてよいかを事前にフォームでお知らせください。</p>
+          <div class="cushion">💛 毎日の送り迎え、おつかれさまです。万一に備えておくと、いざという時も安心です。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="雨の日に車で送ってもいいですか？ 雨の日だけの車通園はできません。歩き通園の方が雨天時だけ駐車場を使うのもご遠慮ください。傘・レインコート・ショート丈の長靴などをご用意ください。傘やコート類は保護者がお持ち帰りください。 保護者 雨の日 車送迎は不可、雨具を用意 雨の日の支度はひと苦労です。しっかり備えることは、お子様が一日を快適に過ごすためです。">
+        <summary><span class="q">Q.</span><span class="qt">雨の日に車で送ってもいいですか？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 雨の日 ／ ✅ 車送迎は不可、雨具を用意</div>
+          <p>雨の日だけの車通園はできません。歩き通園の方が雨天時だけ駐車場を使うのもご遠慮ください。傘・レインコート・ショート丈の長靴などをご用意ください。傘やコート類は保護者がお持ち帰りください。</p>
+          <div class="cushion">💛 雨の日の支度はひと苦労です。しっかり備えることは、お子様が一日を快適に過ごすためです。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="駐車場はどこを使えばいいですか？ 「梅」と書かれた20台分の駐車場をご利用ください。駐車許可証を見える場所に掲示します。10分以上の駐車や道端での立ち話はご遠慮ください。園前は来賓用で、緊急のお迎えと16時以降のみ・各家庭1台までです。 保護者 自家用車で来るとき 「梅」表示の駐車場に許可証を掲示 いつもご協力ありがとうございます。譲り合いは、みんなと地域の方が心地よく過ごすためのものです。">
+        <summary><span class="q">Q.</span><span class="qt">駐車場はどこを使えばいいですか？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 自家用車で来るとき ／ ✅ 「梅」表示の駐車場に許可証を掲示</div>
+          <p>「梅」と書かれた20台分の駐車場をご利用ください。駐車許可証を見える場所に掲示します。10分以上の駐車や道端での立ち話はご遠慮ください。園前は来賓用で、緊急のお迎えと16時以降のみ・各家庭1台までです。</p>
+          <div class="cushion">💛 いつもご協力ありがとうございます。譲り合いは、みんなと地域の方が心地よく過ごすためのものです。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="登園を嫌がるようになりました。休ませた方がいい？ 病気でなければ、励まして登園させて大丈夫です。登園しぶりはよくあることで、園では気持ちを受けとめてから活動に入ります。続くときは担任に様子を聞いてください。    見送りがつらい朝もあります。多くは笑顔に変わります。気がかりが続くときは、園が一緒に考えますのでパステルでお声かけください。">
+        <summary><span class="q">Q.</span><span class="qt">登園を嫌がるようになりました。休ませた方がいい？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>病気でなければ、励まして登園させて大丈夫です。登園しぶりはよくあることで、園では気持ちを受けとめてから活動に入ります。続くときは担任に様子を聞いてください。</p>
+          <div class="cushion">💛 見送りがつらい朝もあります。多くは笑顔に変わります。気がかりが続くときは、園が一緒に考えますのでパステルでお声かけください。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="服装のきまりを教えてください。 園では体操服で過ごします。冬も半ズボン・スカートが基本で、寒いときは黒色のスパッツで調節し、パステルの出欠連絡から一言ください。髪ゴムは飾りのない黒か紺のみ。冬服はハイソックス、夏服はソックスです。 保護者 スパッツを履かせたいとき 黒色にし、パステルで連絡 毎日のお支度に感謝します。服装の決まりは、お子様が思いきり動いて過ごすためのものです。迷ったらパステルでお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">服装のきまりを教えてください。<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 スパッツを履かせたいとき ／ ✅ 黒色にし、パステルで連絡</div>
+          <p>園では体操服で過ごします。冬も半ズボン・スカートが基本で、寒いときは黒色のスパッツで調節し、パステルの出欠連絡から一言ください。髪ゴムは飾りのない黒か紺のみ。冬服はハイソックス、夏服はソックスです。</p>
+          <div class="cushion">💛 毎日のお支度に感謝します。服装の決まりは、お子様が思いきり動いて過ごすためのものです。迷ったらパステルでお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="持ち物の名前はどう書きますか？ 持ち物はすべて漢字のフルネームで記名します（名前シールは不可）。上履きはかかととつま先の布部分、通園履きは足の甲の内側、ゼッケンや防災頭巾はふりがなも振ります。 保護者 用意・買い替えのとき すべて漢字フルネームで記名 数の多い記名、おつかれさまです。お子様が自分の物と分かるための大切な準備です。少しずつで大丈夫です。">
+        <summary><span class="q">Q.</span><span class="qt">持ち物の名前はどう書きますか？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 用意・買い替えのとき ／ ✅ すべて漢字フルネームで記名</div>
+          <p>持ち物はすべて漢字のフルネームで記名します（名前シールは不可）。上履きはかかととつま先の布部分、通園履きは足の甲の内側、ゼッケンや防災頭巾はふりがなも振ります。</p>
+          <div class="cushion">💛 数の多い記名、おつかれさまです。お子様が自分の物と分かるための大切な準備です。少しずつで大丈夫です。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="園で使う持ち物の一覧を教えてください。 【小梅〜年長】上履き（園指定）・上履き袋・園庭履き（スリップオン）・園庭履き袋・出席ノート・体操服上下・紅白帽子・手提げ袋・スモック（半袖と長袖）・ハンカチ・お箸三点セット・取手付きコップ・お椀（指定日のみ）・おやつセット〔皿とフォーク：新2号/2号/3号〕・雨具（ショート丈の長靴）。 【年少〜年長で追加】通園カバン・制服・制帽・ソックス・通園ローファー（15〜21cm）・防災頭巾とカバー・エンブレム・名札・洗濯ばさみ20個。 【小梅のみ】着替え一式を3セット。 【3号のみ】紙おむつ5枚程度・トイレに流せるお尻拭き・バスタオル（またはコットカバー）・タオルケット。    ご準備ありがとうございます。買い足しのときの確認にお使いください。分からない物はパステルでお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">園で使う持ち物の一覧を教えてください。<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>【小梅〜年長】上履き（園指定）・上履き袋・園庭履き（スリップオン）・園庭履き袋・出席ノート・体操服上下・紅白帽子・手提げ袋・スモック（半袖と長袖）・ハンカチ・お箸三点セット・取手付きコップ・お椀（指定日のみ）・おやつセット〔皿とフォーク：新2号/2号/3号〕・雨具（ショート丈の長靴）。<br>【年少〜年長で追加】通園カバン・制服・制帽・ソックス・通園ローファー（15〜21cm）・防災頭巾とカバー・エンブレム・名札・洗濯ばさみ20個。<br>【小梅のみ】着替え一式を3セット。<br>【3号のみ】紙おむつ5枚程度・トイレに流せるお尻拭き・バスタオル（またはコットカバー）・タオルケット。</p>
+          <div class="cushion">💛 ご準備ありがとうございます。買い足しのときの確認にお使いください。分からない物はパステルでお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="手作りで用意するものは？ 手拭きタオル・給食袋・ランチョンマット（キルティング不可）・コップ袋などです。お子様が見分けやすいよう別々の柄にし、袋は余裕のある大きさにします。    手づくりのご準備、おつかれさまです。既製品でも問題ありません。気負わずご用意ください。">
+        <summary><span class="q">Q.</span><span class="qt">手作りで用意するものは？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>手拭きタオル・給食袋・ランチョンマット（キルティング不可）・コップ袋などです。お子様が見分けやすいよう別々の柄にし、袋は余裕のある大きさにします。</p>
+          <div class="cushion">💛 手づくりのご準備、おつかれさまです。既製品でも問題ありません。気負わずご用意ください。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="園に持ってきてはいけないものは？ ゲーム・おもちゃ・キーホルダー・シール・お菓子・スマホなどは、保育の妨げになるので持たせないでください。弟妹を含め、園内での飲食は禁止です。    お子様には魅力的な物ばかりです。保育に集中して過ごすためのお願いです。忘れても園で声をかけますのでご安心ください。">
+        <summary><span class="q">Q.</span><span class="qt">園に持ってきてはいけないものは？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>ゲーム・おもちゃ・キーホルダー・シール・お菓子・スマホなどは、保育の妨げになるので持たせないでください。弟妹を含め、園内での飲食は禁止です。</p>
+          <div class="cushion">💛 お子様には魅力的な物ばかりです。保育に集中して過ごすためのお願いです。忘れても園で声をかけますのでご安心ください。</div>
+        </div>
+      </details>
+      <details class="faq faq-touen" data-cat="touen" data-text="おやつ・補食（預かり利用時）のきまりは？ 預かりの補食は100円/食です。直径15cmほどの割れない皿とフォークを巾着で持たせてください。おやつの持ち込みはできません。15時30分をまたぐ場合は要・不要を選びます。（金額はR8年度現在） 保護者 預かり利用時 皿とフォークを持参（持ち込み菓子は不可） ご準備ありがとうございます。用意が難しいときは、パステルでお気軽にご相談ください。">
+        <summary><span class="q">Q.</span><span class="qt">おやつ・補食（預かり利用時）のきまりは？<span class="cat-chip chip-touen">登園</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 預かり利用時 ／ ✅ 皿とフォークを持参（持ち込み菓子は不可）</div>
+          <p>預かりの補食は100円/食です。直径15cmほどの割れない皿とフォークを巾着で持たせてください。おやつの持ち込みはできません。15時30分をまたぐ場合は要・不要を選びます。（金額はR8年度現在）</p>
+          <div class="cushion">💛 ご準備ありがとうございます。用意が難しいときは、パステルでお気軽にご相談ください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="園との連絡はどうすればいいですか？ 連絡は登降園アプリ「パステル」を使います。sg-m.jpのドメインを受け取れるようにし、パスワードを設定すると本登録です。園からのメールには返信できないので、用件は『出欠連絡』から。確認は朝8時と13時、急ぎは電話（発信後0番を2回）でお願いします。 保護者 連絡したいとき パステルの『出欠連絡』から送る 新しいアプリは戸惑うものです。使い方で困ったら、園がお手伝いします。お気軽にお声かけください。">
+        <summary><span class="q">Q.</span><span class="qt">園との連絡はどうすればいいですか？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 連絡したいとき ／ ✅ パステルの『出欠連絡』から送る</div>
+          <p>連絡は登降園アプリ「パステル」を使います。sg-m.jpのドメインを受け取れるようにし、パスワードを設定すると本登録です。園からのメールには返信できないので、用件は『出欠連絡』から。確認は朝8時と13時、急ぎは電話（発信後0番を2回）でお願いします。</p>
+          <div class="cushion">💛 新しいアプリは戸惑うものです。使い方で困ったら、園がお手伝いします。お気軽にお声かけください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="保護者専用掲示板は何に使いますか？ 年間予定やお知らせ、給食献立、各種フォームが集まる保護者専用サイトです。ユーザー名・パスワードは園からご案内します。毎月のお知らせはスケジュールの1日「今月のお知らせ」から見られます。    情報が多く、大変な毎日かと思います。見方が分からないときは、いつでもパステルでお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">保護者専用掲示板は何に使いますか？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>年間予定やお知らせ、給食献立、各種フォームが集まる保護者専用サイトです。ユーザー名・パスワードは園からご案内します。毎月のお知らせはスケジュールの1日「今月のお知らせ」から見られます。</p>
+          <div class="cushion">💛 情報が多く、大変な毎日かと思います。見方が分からないときは、いつでもパステルでお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="園からの書類・お金のやりとりは？ 書類はB6のクリアファイルに入れて持ち帰ります。翌日は空のファイルを持たせてください。手荷物は毎日ご確認を。提出する手紙やお金は、お子様に持たせず直接玄関かバスの先生へお渡しください。 保護者 毎日・提出時 クリアファイルで確認・提出は直接手渡し 毎日のご確認、ありがとうございます。見落としても、気づいたときに園へ一声いただければ大丈夫です。">
+        <summary><span class="q">Q.</span><span class="qt">園からの書類・お金のやりとりは？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 毎日・提出時 ／ ✅ クリアファイルで確認・提出は直接手渡し</div>
+          <p>書類はB6のクリアファイルに入れて持ち帰ります。翌日は空のファイルを持たせてください。手荷物は毎日ご確認を。提出する手紙やお金は、お子様に持たせず直接玄関かバスの先生へお渡しください。</p>
+          <div class="cushion">💛 毎日のご確認、ありがとうございます。見落としても、気づいたときに園へ一声いただければ大丈夫です。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="担任に相談・面談したいときは？ 教育時間中は保育に専念するため、担任への電話呼び出しはご遠慮ください。朝8時30分以降の連絡は事務室がお受けして伝言します。面談は15時以降でお願いします。 保護者 面談は15時以降 事務室を通して予約 気がかりを抱えていませんか。どんな小さなことでも、園はいつでもお話を伺います。">
+        <summary><span class="q">Q.</span><span class="qt">担任に相談・面談したいときは？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 面談は15時以降 ／ ✅ 事務室を通して予約</div>
+          <p>教育時間中は保育に専念するため、担任への電話呼び出しはご遠慮ください。朝8時30分以降の連絡は事務室がお受けして伝言します。面談は15時以降でお願いします。</p>
+          <div class="cushion">💛 気がかりを抱えていませんか。どんな小さなことでも、園はいつでもお話を伺います。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="退園・転園・休園したいときは？ 退園・転園・休園が決まったら、できるだけ早く理由をパステルから園へ届け出てください。あわせて市区町村への手続きもお願いします。 保護者→園・市 決まったら速やかに パステルで届け出、市にも手続き ご事情はさまざまです。どんなタイミングでも、まずはパステルでご相談ください。一緒に進めます。">
+        <summary><span class="q">Q.</span><span class="qt">退園・転園・休園したいときは？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者→園・市</b> が ／ 🕒 決まったら速やかに ／ ✅ パステルで届け出、市にも手続き</div>
+          <p>退園・転園・休園が決まったら、できるだけ早く理由をパステルから園へ届け出てください。あわせて市区町村への手続きもお願いします。</p>
+          <div class="cushion">💛 ご事情はさまざまです。どんなタイミングでも、まずはパステルでご相談ください。一緒に進めます。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="家庭の事情で配慮してほしいことがある。 離婚・別居などでお迎えや連絡に配慮が必要なときは、個別に対応します。相談・苦情の受付は木屋尾実季、解決責任者は杉本優子、電話043-222-2003（10:00〜15:00）です。内容は関係する職員だけで慎重に扱います。 保護者→園 早めに 相談窓口や面談で園と共有 話しにくいことを抱えていませんか。話せる範囲で構いません。園は味方として、できる限り寄り添います。">
+        <summary><span class="q">Q.</span><span class="qt">家庭の事情で配慮してほしいことがある。<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者→園</b> が ／ 🕒 早めに ／ ✅ 相談窓口や面談で園と共有</div>
+          <p>離婚・別居などでお迎えや連絡に配慮が必要なときは、個別に対応します。相談・苦情の受付は木屋尾実季、解決責任者は杉本優子、電話043-222-2003（10:00〜15:00）です。内容は関係する職員だけで慎重に扱います。</p>
+          <div class="cushion">💛 話しにくいことを抱えていませんか。話せる範囲で構いません。園は味方として、できる限り寄り添います。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="預かり保育の申し込み方法と時間は？ 1号・新2号の預かりは、朝8時〜9時、保育後〜18時（延長18時30分）まで。長期休みは8時〜18時（延長18時30分）です。申し込みはパステルの『預かり保育連絡』から、一日保育は13時まで・午前保育は11時まで。給食や補食は別に締め切りがあります。 保護者 一日保育は13時/午前保育は11時まで パステルの『預かり保育連絡』で申し込み お仕事や用事で必要なとき、預かり保育はご家庭の心強い味方です。お子様にとっては、おうちの方と過ごす時間が何よりの栄養。お迎えのあとは、どうかたっぷり甘えさせてあげてください。">
+        <summary><span class="q">Q.</span><span class="qt">預かり保育の申し込み方法と時間は？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 一日保育は13時/午前保育は11時まで ／ ✅ パステルの『預かり保育連絡』で申し込み</div>
+          <p>1号・新2号の預かりは、朝8時〜9時、保育後〜18時（延長18時30分）まで。長期休みは8時〜18時（延長18時30分）です。申し込みはパステルの『預かり保育連絡』から、一日保育は13時まで・午前保育は11時まで。給食や補食は別に締め切りがあります。</p>
+          <div class="cushion">💛 お仕事や用事で必要なとき、預かり保育はご家庭の心強い味方です。お子様にとっては、おうちの方と過ごす時間が何よりの栄養。お迎えのあとは、どうかたっぷり甘えさせてあげてください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="預かり・延長保育の料金は？ 1号・新2号の預かりは40円/10分、延長100円/10分（新2号は最大450円/日の補助あり）。2号の延長は100円/10分、3号は150円/10分で、朝・帰りに月額上限があります。長期休みは1日単位の料金もあります。（金額はR8年度現在）    いつもご利用ありがとうございます。ご家庭に合わせた使い方ができます。ご不明な点はパステルでお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">預かり・延長保育の料金は？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>1号・新2号の預かりは40円/10分、延長100円/10分（新2号は最大450円/日の補助あり）。2号の延長は100円/10分、3号は150円/10分で、朝・帰りに月額上限があります。長期休みは1日単位の料金もあります。（金額はR8年度現在）</p>
+          <div class="cushion">💛 いつもご利用ありがとうございます。ご家庭に合わせた使い方ができます。ご不明な点はパステルでお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="保育料はかかりますか？ 基本保育料は無償です（満3歳になった後の4月1日から小学校入学前まで。0〜2歳児は住民税非課税世帯が対象）。このほかに教育充実費や実費などがかかります。    制度は分かりにくいものです。ご不明な点は、園が一緒に確認しますのでお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">保育料はかかりますか？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>基本保育料は無償です（満3歳になった後の4月1日から小学校入学前まで。0〜2歳児は住民税非課税世帯が対象）。このほかに教育充実費や実費などがかかります。</p>
+          <div class="cushion">💛 制度は分かりにくいものです。ご不明な点は、園が一緒に確認しますのでお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="毎月かかる費用は何ですか？ 教育充実費18,500円、施設費2,000円、冷暖房費1,800円です。このほか給食費（日額380円）、バス利用者は送迎費（月額4,600円）など。行事のある月は金額が変わります。（金額はR8年度現在）    いつもご準備ありがとうございます。金額はアプリでも確認できます。気になったらお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">毎月かかる費用は何ですか？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>教育充実費18,500円、施設費2,000円、冷暖房費1,800円です。このほか給食費（日額380円）、バス利用者は送迎費（月額4,600円）など。行事のある月は金額が変わります。（金額はR8年度現在）</p>
+          <div class="cushion">💛 いつもご準備ありがとうございます。金額はアプリでも確認できます。気になったらお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="給食費はいくら？免除はありますか？ 給食費は日額380円です。年収360万円未満相当の世帯と、全階層の第3子以降は副食費が免除されます（第3子の数え方には要件あり）。材料費の変動で年度途中に変わることがあります。（金額はR8年度現在）    当てはまるか不安なときは、園が一緒に確認します。お気軽にパステルでご相談ください。">
+        <summary><span class="q">Q.</span><span class="qt">給食費はいくら？免除はありますか？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>給食費は日額380円です。年収360万円未満相当の世帯と、全階層の第3子以降は副食費が免除されます（第3子の数え方には要件あり）。材料費の変動で年度途中に変わることがあります。（金額はR8年度現在）</p>
+          <div class="cushion">💛 当てはまるか不安なときは、園が一緒に確認します。お気軽にパステルでご相談ください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="バス通園の費用は？ 送迎費は月額4,600円、吊り下げ名札は1つ250円です。バスの走る地域は、自家用車送迎ではなくバスのご利用をお願いしています。（金額はR8年度現在）    いつもご利用ありがとうございます。ご不明な点はいつでもお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">バス通園の費用は？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>送迎費は月額4,600円、吊り下げ名札は1つ250円です。バスの走る地域は、自家用車送迎ではなくバスのご利用をお願いしています。（金額はR8年度現在）</p>
+          <div class="cushion">💛 いつもご利用ありがとうございます。ご不明な点はいつでもお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="保育料の引き落としはいつ？ 毎月15日に指定口座から引き落とされます（祝日は翌営業日）。手数料54円は保護者負担です。預かり料や購入品も翌月の保育料と一緒に引き落とされます。残高不足などで引き落とせなかった月は、その月の金額を口座に入れておいてください。翌月に先月分と合わせて引き落とされます。金額はパステルで確認できます。（金額はR8年度現在） 保護者 毎月15日 口座残高を準備 毎月のご準備、ありがとうございます。ミスは誰にでも起こります。慌てず対処すれば大丈夫です。">
+        <summary><span class="q">Q.</span><span class="qt">保育料の引き落としはいつ？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 毎月15日 ／ ✅ 口座残高を準備</div>
+          <p>毎月15日に指定口座から引き落とされます（祝日は翌営業日）。手数料54円は保護者負担です。預かり料や購入品も翌月の保育料と一緒に引き落とされます。残高不足などで引き落とせなかった月は、その月の金額を口座に入れておいてください。翌月に先月分と合わせて引き落とされます。金額はパステルで確認できます。（金額はR8年度現在）</p>
+          <div class="cushion">💛 毎月のご準備、ありがとうございます。ミスは誰にでも起こります。慌てず対処すれば大丈夫です。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="電車遅延でお迎えが遅れたら延長料金は？ 電車遅延のときは、事前連絡のうえ遅延証明や遅延が分かるもの（携帯画面など）を提示いただければ延長料金はかかりません。渋滞・事故・駐車場待ちなど道路事情の遅れは料金がかかります。 保護者 遅延時 遅延証明などを職員に提示 通勤事情は思いどおりにいかないものです。証明があれば心配いりません。園は味方です。">
+        <summary><span class="q">Q.</span><span class="qt">電車遅延でお迎えが遅れたら延長料金は？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 遅延時 ／ ✅ 遅延証明などを職員に提示</div>
+          <p>電車遅延のときは、事前連絡のうえ遅延証明や遅延が分かるもの（携帯画面など）を提示いただければ延長料金はかかりません。渋滞・事故・駐車場待ちなど道路事情の遅れは料金がかかります。</p>
+          <div class="cushion">💛 通勤事情は思いどおりにいかないものです。証明があれば心配いりません。園は味方です。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="保護者どうしのお金のやりとりは？ 食事会やお別れ会など、保護者どうしの集金にはPayPayを使います。園への提出物やお金は、お子様に持たせず直接玄関かバスの先生へお渡しください。    やり方が分からないときは、園がお手伝いします。お気軽にお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">保護者どうしのお金のやりとりは？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>食事会やお別れ会など、保護者どうしの集金にはPayPayを使います。園への提出物やお金は、お子様に持たせず直接玄関かバスの先生へお渡しください。</p>
+          <div class="cushion">💛 やり方が分からないときは、園がお手伝いします。お気軽にお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-jimu" data-cat="jimu" data-text="ここに載っていないことを聞きたいときは？ このガイドは「よくある質問」をまとめたものです。ここにない疑問は、パステルや保護者専用掲示板からお気軽にどうぞ。いただいた質問は、今後このガイドの充実にも役立てます。 保護者 いつでも パステルや掲示板で問い合わせ 「こんなこと聞いていいかな」と思うことこそ大切です。どんな疑問もパステルでお気軽にお寄せください。">
+        <summary><span class="q">Q.</span><span class="qt">ここに載っていないことを聞きたいときは？<span class="cat-chip chip-jimu">事務手続き</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 いつでも ／ ✅ パステルや掲示板で問い合わせ</div>
+          <p>このガイドは「よくある質問」をまとめたものです。ここにない疑問は、パステルや保護者専用掲示板からお気軽にどうぞ。いただいた質問は、今後このガイドの充実にも役立てます。</p>
+          <div class="cushion">💛 「こんなこと聞いていいかな」と思うことこそ大切です。どんな疑問もパステルでお気軽にお寄せください。</div>
+        </div>
+      </details>
+      <details class="faq faq-kenko" data-cat="kenko" data-text="熱や体調不良のとき、登園を控える目安は？ 次のときはお休みください。朝に平熱より1度高い／24時間以内に38度以上／解熱剤を使った／2回以上の嘔吐／水様下痢が2回以上／咳で夜起きる、など。いつもと違う様子のときも出欠連絡か電話でお知らせください。 保護者 朝の登園前 目安に当てはまれば休ませる 判断に迷う朝、おつかれさまです。早めの休養はお子様の回復のため。心配なときは園が一緒に考えます。">
+        <summary><span class="q">Q.</span><span class="qt">熱や体調不良のとき、登園を控える目安は？<span class="cat-chip chip-kenko">健康</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 朝の登園前 ／ ✅ 目安に当てはまれば休ませる</div>
+          <p>次のときはお休みください。朝に平熱より1度高い／24時間以内に38度以上／解熱剤を使った／2回以上の嘔吐／水様下痢が2回以上／咳で夜起きる、など。いつもと違う様子のときも出欠連絡か電話でお知らせください。</p>
+          <div class="cushion">💛 判断に迷う朝、おつかれさまです。早めの休養はお子様の回復のため。心配なときは園が一緒に考えます。</div>
+        </div>
+      </details>
+      <details class="faq faq-kenko" data-cat="kenko" data-text="感染症のあと、いつから登園できますか？ インフルエンザ・コロナ・水痘・風疹・麻疹・おたふく・溶連菌・百日咳・咽頭結膜炎などは出席停止です。再開時は掲示板の「療養・治癒報告書」を送ってください。記載のない感染症は、かかりつけ医の治癒証明を園へ。クラスの1/3が同じ病気だと学級閉鎖になります。 保護者→園 治ってから 療養・治癒報告書を送ってから登園 看病、おつかれさまでした。手続きが分かりにくいときは、園がご案内します。お気軽にお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">感染症のあと、いつから登園できますか？<span class="cat-chip chip-kenko">健康</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者→園</b> が ／ 🕒 治ってから ／ ✅ 療養・治癒報告書を送ってから登園</div>
+          <p>インフルエンザ・コロナ・水痘・風疹・麻疹・おたふく・溶連菌・百日咳・咽頭結膜炎などは出席停止です。再開時は掲示板の「療養・治癒報告書」を送ってください。記載のない感染症は、かかりつけ医の治癒証明を園へ。クラスの1/3が同じ病気だと学級閉鎖になります。</p>
+          <div class="cushion">💛 看病、おつかれさまでした。手続きが分かりにくいときは、園がご案内します。お気軽にお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-kenko" data-cat="kenko" data-text="園で薬を飲ませてもらえますか？ 服薬は降園後にご家庭でお願いします。園の判断で薬を飲ませることはありません。持病などでやむを得ない場合はご相談ください。かかりやすい病気や既往症は担任にお伝えください。 保護者 降園後 服薬は家庭で（持病は要相談） 心配を抱え込んでいませんか。気になることは先にお聞かせください。園が一緒に備えます。">
+        <summary><span class="q">Q.</span><span class="qt">園で薬を飲ませてもらえますか？<span class="cat-chip chip-kenko">健康</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 降園後 ／ ✅ 服薬は家庭で（持病は要相談）</div>
+          <p>服薬は降園後にご家庭でお願いします。園の判断で薬を飲ませることはありません。持病などでやむを得ない場合はご相談ください。かかりやすい病気や既往症は担任にお伝えください。</p>
+          <div class="cushion">💛 心配を抱え込んでいませんか。気になることは先にお聞かせください。園が一緒に備えます。</div>
+        </div>
+      </details>
+      <details class="faq faq-kenko" data-cat="kenko" data-text="園で具合が悪くなったり、けがをしたら？ 体調を崩したら連絡しますので、お迎えをお願いします。けがの場合は病院へ行き、あわせて連絡します。園は災害共済（保護者負担285円/年）に加入しています。（金額はR8年度現在）    急なお迎えのお願い、申し訳ありません。お子様の体調を最優先に考えてのことです。どうぞご無理なさらず。">
+        <summary><span class="q">Q.</span><span class="qt">園で具合が悪くなったり、けがをしたら？<span class="cat-chip chip-kenko">健康</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>体調を崩したら連絡しますので、お迎えをお願いします。けがの場合は病院へ行き、あわせて連絡します。園は災害共済（保護者負担285円/年）に加入しています。（金額はR8年度現在）</p>
+          <div class="cushion">💛 急なお迎えのお願い、申し訳ありません。お子様の体調を最優先に考えてのことです。どうぞご無理なさらず。</div>
+        </div>
+      </details>
+      <details class="faq faq-kenko" data-cat="kenko" data-text="食物アレルギーがあります。対応できますか？ 必ず事前にお知らせください。アレルギー食材を抜いた給食、またはお弁当の持参ができます。必要に応じて園医や主治医と相談し、誤食を防ぐ対応をとります。預かりのおやつも、対応品を先生に預けられます。 保護者→園 気づいたらすぐ 事前に申し出て除去食か弁当を相談 毎日のご配慮、おつかれさまです。お子様の命を守るため、どんな小さなことも園に共有してください。">
+        <summary><span class="q">Q.</span><span class="qt">食物アレルギーがあります。対応できますか？<span class="cat-chip chip-kenko">健康</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者→園</b> が ／ 🕒 気づいたらすぐ ／ ✅ 事前に申し出て除去食か弁当を相談</div>
+          <p>必ず事前にお知らせください。アレルギー食材を抜いた給食、またはお弁当の持参ができます。必要に応じて園医や主治医と相談し、誤食を防ぐ対応をとります。預かりのおやつも、対応品を先生に預けられます。</p>
+          <div class="cushion">💛 毎日のご配慮、おつかれさまです。お子様の命を守るため、どんな小さなことも園に共有してください。</div>
+        </div>
+      </details>
+      <details class="faq faq-kenko" data-cat="kenko" data-text="健康診断や園のお医者さんは？ 小児科・内科は米満内科、歯科は松本歯科医院と契約し、健診や歯科検診を行います。薬剤師による衛生・薬品の指導もあります。日程はカレンダーの各行事の詳細でご確認ください。    いつもご協力ありがとうございます。気になることは、いつでも園にご相談ください。">
+        <summary><span class="q">Q.</span><span class="qt">健康診断や園のお医者さんは？<span class="cat-chip chip-kenko">健康</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>小児科・内科は米満内科、歯科は松本歯科医院と契約し、健診や歯科検診を行います。薬剤師による衛生・薬品の指導もあります。日程はカレンダーの各行事の詳細でご確認ください。</p>
+          <div class="cushion">💛 いつもご協力ありがとうございます。気になることは、いつでも園にご相談ください。</div>
+        </div>
+      </details>
+      <details class="faq faq-kenko" data-cat="kenko" data-text="災害や緊急時はどうなりますか？ 災害・火災時はマニュアルに沿ってお子様の安全を確保し、保護者へ連絡します。避難場所は第一が園庭、第二が園舎、第三（広域）が青葉の森県立博物館です。お子様は、事前に登録された方に本人確認のうえお渡しします。    もしものときは不安になるものです。園は安全確保に努めています。気がかりはお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">災害や緊急時はどうなりますか？<span class="cat-chip chip-kenko">健康</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>災害・火災時はマニュアルに沿ってお子様の安全を確保し、保護者へ連絡します。避難場所は第一が園庭、第二が園舎、第三（広域）が青葉の森県立博物館です。お子様は、事前に登録された方に本人確認のうえお渡しします。</p>
+          <div class="cushion">💛 もしものときは不安になるものです。園は安全確保に努めています。気がかりはお尋ねください。</div>
+        </div>
+      </details>
+      <details class="faq faq-kenko" data-cat="kenko" data-text="つめや汚れ物で気をつけることは？ 手足のつめは短く整えてください。なお感染対策のため、尿・便・血液・吐物などの汚れ物は園で洗えません。密封して持ち帰り、ご家庭で処理をお願いします。 保護者 日頃から つめを短く・汚染物は持ち帰り処理 お持ち帰りのご対応、ありがとうございます。みんなが安心して過ごすためのご協力です。">
+        <summary><span class="q">Q.</span><span class="qt">つめや汚れ物で気をつけることは？<span class="cat-chip chip-kenko">健康</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 日頃から ／ ✅ つめを短く・汚染物は持ち帰り処理</div>
+          <p>手足のつめは短く整えてください。なお感染対策のため、尿・便・血液・吐物などの汚れ物は園で洗えません。密封して持ち帰り、ご家庭で処理をお願いします。</p>
+          <div class="cushion">💛 お持ち帰りのご対応、ありがとうございます。みんなが安心して過ごすためのご協力です。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="園はどんな方針で保育していますか？ 「できる・できない」で比べず、今その子が夢中になっていることを入り口に、考える力・伝える力・体を動かす力を伸ばします。協調性やコミュニケーションを育み、心身ともに健やかに育つ環境を大切にしています。    周りと比べて不安になることもあります。比べる必要はありません。その子のペースを園が一緒に見守ります。">
+        <summary><span class="q">Q.</span><span class="qt">園はどんな方針で保育していますか？<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>「できる・できない」で比べず、今その子が夢中になっていることを入り口に、考える力・伝える力・体を動かす力を伸ばします。協調性やコミュニケーションを育み、心身ともに健やかに育つ環境を大切にしています。</p>
+          <div class="cushion">💛 周りと比べて不安になることもあります。比べる必要はありません。その子のペースを園が一緒に見守ります。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="どんな活動・プログラムがありますか？ 知能教育や全身運動の発達プログラム、絵画、歌唱などを遊びの中で取り入れています。朝の「Coreプレイング」など、楽しいから熱中して自然と力がつくことを大切にしています。    お子様の「楽しい」を、ご家庭と園とで一緒に育てていけたらと思います。">
+        <summary><span class="q">Q.</span><span class="qt">どんな活動・プログラムがありますか？<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>知能教育や全身運動の発達プログラム、絵画、歌唱などを遊びの中で取り入れています。朝の「Coreプレイング」など、楽しいから熱中して自然と力がつくことを大切にしています。</p>
+          <div class="cushion">💛 お子様の「楽しい」を、ご家庭と園とで一緒に育てていけたらと思います。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="課外（習い事）には何がありますか？申し込みは？ CUBE（知能・算数）、Coreトレ、サッカー、ダンス、ピアノ、声楽、英会話、バイオリンがあります。対象学年や曜日はそれぞれ違います。申し込みは保護者専用掲示板からできます。 保護者 申し込みたいとき 保護者専用掲示板から申し込み お子様の興味に合わせて選んでいただけます。迷ったときはパステルでご相談ください。">
+        <summary><span class="q">Q.</span><span class="qt">課外（習い事）には何がありますか？申し込みは？<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 申し込みたいとき ／ ✅ 保護者専用掲示板から申し込み</div>
+          <p>CUBE（知能・算数）、Coreトレ、サッカー、ダンス、ピアノ、声楽、英会話、バイオリンがあります。対象学年や曜日はそれぞれ違います。申し込みは保護者専用掲示板からできます。</p>
+          <div class="cushion">💛 お子様の興味に合わせて選んでいただけます。迷ったときはパステルでご相談ください。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="「子育てプラス1」講座とは何ですか？ 園の先生たちが学んでいる「交流分析」やCSP、NVCなどをもとにした、子育てに役立つ講座です。毎年1・2学期に行います。小梅・年少の間に一度は受けていただくのがおすすめです。 保護者 1・2学期の開催時 参加を申し込む 日々の育児、おつかれさまです。気軽に参加でき、同じ立場の方とも話せる時間です。">
+        <summary><span class="q">Q.</span><span class="qt">「子育てプラス1」講座とは何ですか？<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者</b> が ／ 🕒 1・2学期の開催時 ／ ✅ 参加を申し込む</div>
+          <p>園の先生たちが学んでいる「交流分析」やCSP、NVCなどをもとにした、子育てに役立つ講座です。毎年1・2学期に行います。小梅・年少の間に一度は受けていただくのがおすすめです。</p>
+          <div class="cushion">💛 日々の育児、おつかれさまです。気軽に参加でき、同じ立場の方とも話せる時間です。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="好き嫌いが多く、ちゃんと食べられるか心配です。 園では量を減らして達成感を積み重ね、無理に食べさせることはしません。少しずつ食べられるものが増えることが多いです。おうちで食べなくても園では食べる、ということもよくあります。    食事の悩みは尽きないものです。食べない日があるのは自然なこと。長い目で、園も一緒に見守ります。">
+        <summary><span class="q">Q.</span><span class="qt">好き嫌いが多く、ちゃんと食べられるか心配です。<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>園では量を減らして達成感を積み重ね、無理に食べさせることはしません。少しずつ食べられるものが増えることが多いです。おうちで食べなくても園では食べる、ということもよくあります。</p>
+          <div class="cushion">💛 食事の悩みは尽きないものです。食べない日があるのは自然なこと。長い目で、園も一緒に見守ります。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="発達やことばで気になることがあります。 園での様子を共有しながら、ご家庭と一緒に見守ります。必要に応じて地域の発達相談や専門機関のご案内もできます。診断の有無にかかわらず、その子に合った関わりを一緒に考えます。 保護者→園 気になったとき随時 担任に相談（必要なら専門機関へ） 気がかりを抱えていませんか。早めでも遅くても構いません。園は味方として一緒に考えます。">
+        <summary><span class="q">Q.</span><span class="qt">発達やことばで気になることがあります。<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <div class="who">👤 <b>保護者→園</b> が ／ 🕒 気になったとき随時 ／ ✅ 担任に相談（必要なら専門機関へ）</div>
+          <p>園での様子を共有しながら、ご家庭と一緒に見守ります。必要に応じて地域の発達相談や専門機関のご案内もできます。診断の有無にかかわらず、その子に合った関わりを一緒に考えます。</p>
+          <div class="cushion">💛 気がかりを抱えていませんか。早めでも遅くても構いません。園は味方として一緒に考えます。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="下の子が生まれて大変な時期です。上の子を長めに預けてもいいですか？ 1号・新2号の預かりはご利用いただけます（申し込み・時間は「預かり保育の申し込み」をご覧ください）。    お体を休めたいときは、預かりを遠慮なく頼ってください。そのうえで、おうちにいられる日は、上のお子様と少しだけでも触れ合う時間をつくってあげてください。弟や妹が生まれた今、上の子は甘えたい気持ちでいっぱいです。短い「ぎゅっ」が、その子の心を安心で満たします。そして、きょうだいで一緒に過ごす毎日の積み重ねが、やがて支え合える絆を育てていきます。">
+        <summary><span class="q">Q.</span><span class="qt">下の子が生まれて大変な時期です。上の子を長めに預けてもいいですか？<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>1号・新2号の預かりはご利用いただけます（申し込み・時間は「預かり保育の申し込み」をご覧ください）。</p>
+          <div class="cushion">💛 お体を休めたいときは、預かりを遠慮なく頼ってください。そのうえで、おうちにいられる日は、上のお子様と少しだけでも触れ合う時間をつくってあげてください。弟や妹が生まれた今、上の子は甘えたい気持ちでいっぱいです。短い「ぎゅっ」が、その子の心を安心で満たします。そして、きょうだいで一緒に過ごす毎日の積み重ねが、やがて支え合える絆を育てていきます。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="家庭で大切にするとよいことは？ 睡眠は11時間ほど（夜8時就寝・朝7時起床が目安）、朝ごはんをしっかり、毎日10分の読み聞かせがおすすめです。テレビにお守りをさせず、たくさん話し、外遊びの時間をとることが、心と脳の育ちを助けます。    毎日の関わり、おつかれさまです。全部できなくて大丈夫。できそうなことから一緒に始めましょう。">
+        <summary><span class="q">Q.</span><span class="qt">家庭で大切にするとよいことは？<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>睡眠は11時間ほど（夜8時就寝・朝7時起床が目安）、朝ごはんをしっかり、毎日10分の読み聞かせがおすすめです。テレビにお守りをさせず、たくさん話し、外遊びの時間をとることが、心と脳の育ちを助けます。</p>
+          <div class="cushion">💛 毎日の関わり、おつかれさまです。全部できなくて大丈夫。できそうなことから一緒に始めましょう。</div>
+        </div>
+      </details>
+      <details class="faq faq-sukoyaka" data-cat="sukoyaka" data-text="園の方針・約束ごとの基本は？ 園からお願いしている約束ごとは、すべてお子様の安全と、みんなが気持ちよく過ごすためのものです。判断に迷うときは園にご相談ください。    決まりが多く感じるかもしれません。すべてはお子様の安全と、みんなが心地よく過ごすため。疑問はいつでもお尋ねください。">
+        <summary><span class="q">Q.</span><span class="qt">園の方針・約束ごとの基本は？<span class="cat-chip chip-sukoyaka">健やか成長</span></span><span class="arrow">▾</span></summary>
+        <div class="body">
+          <p>園からお願いしている約束ごとは、すべてお子様の安全と、みんなが気持ちよく過ごすためのものです。判断に迷うときは園にご相談ください。</p>
+          <div class="cushion">💛 決まりが多く感じるかもしれません。すべてはお子様の安全と、みんなが心地よく過ごすため。疑問はいつでもお尋ねください。</div>
+        </div>
+      </details>
+    </div>
+    <div class="empty" id="empty"><span class="big">🍃</span>該当するご質問が見つかりませんでした。<br>別のことばでお試しいただくか、パステルアプリよりお気軽にお尋ねください。</div>
+    <footer><div class="ttl">解決しないときは</div><p style="font-size:.86rem;color:var(--ink-soft)">個別のご事情・ご相談・緊急のご連絡は、パステルアプリよりお願いいたします。</p><p class="small">梅乃園幼稚園 保護者ガイド ／ 金額はR8年度現在</p></footer>
+  </div>
+  <script>
+  (function(){
+    var box=document.getElementById('searchBox'),input=document.getElementById('search'),faqs=[].slice.call(document.querySelectorAll('.faq')),empty=document.getElementById('empty'),allRadio=document.getElementById('cat-all');
+    if(!box||!input)return; box.classList.add('on');
+    
+function norm(s){return String(s).replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-65248);});}
+function tokenize(q){return norm(q.toLowerCase()).split(/[\s　、。．・,，?？!！]+|いつ|どこ|いくら|だれ|どなた|なぜ|何時|[のはがをにへとでやもなかねよ]/).filter(Boolean);}
+function matchTok(text,tok){if(!tok)return true;if(text.indexOf(tok)>-1)return true;if(tok.length<4)return false;for(var k=2;k<=tok.length-2;k++){if(text.indexOf(tok.slice(0,k))>-1&&matchTok(text,tok.slice(k)))return true;}return false;}
+
+    function clearSearch(){input.value='';faqs.forEach(function(f){f.classList.remove('s-hide');});empty.style.display='none';}
+    input.addEventListener('input',function(){
+      var kw=input.value.trim().toLowerCase(); if(kw){allRadio.checked=true;}
+      var toks=tokenize(kw),hits=0;
+      faqs.forEach(function(f){var blob=norm((f.getAttribute('data-text')||'').toLowerCase());var m=!kw||toks.every(function(t){return matchTok(blob,t);});f.classList.toggle('s-hide',!m);if(m)hits++;});
+      empty.style.display=(kw&&hits===0)?'block':'none';
+    });
+    document.querySelectorAll('.card, #clearBtn').forEach(function(el){el.addEventListener('click',clearSearch);});
+  })();
+  </script>
+</body></html>
